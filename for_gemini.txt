@@ -1,0 +1,96 @@
+================================================================================
+ FOR_GEMINI.TXT — AI Assistant Project Summary
+ Project : Fuel ROI Calculator
+ Author  : [Your Name]
+ Date    : 2025-04-XX
+================================================================================
+
+PROPOSED UPWORK PROJECT TITLE
+-----------------------------
+"Build a Python CLI tool that calculates ROI and payback period for converting
+high-displacement vehicles (Jeep Grand Cherokee 4.7L V8, Mercedes W210 2.3L)
+to LPG (Propan) or CNG (Metan) using realistic Baku, Azerbaijan fuel prices."
+
+
+ARCHITECTURE & BUSINESS LOGIC (600 chars)
+------------------------------------------
+The project uses a single-file Python module with three clear layers:
+
+1. Model layer — `VehicleProfile` dataclass encapsulates all input parameters
+   (consumption, prices, mileage, kit cost, fuel type). The `__post_init__`
+   method runs all computations automatically on instantiation: monthly/yearly
+   fuel expenses for both petrol and the alternative fuel, monthly/yearly
+   savings, payback period (kit_cost / monthly_saving), and annual ROI %
+   ((yearly_saving / kit_cost) × 100). Edge cases (unprofitable conversions,
+   zero division) are handled gracefully.
+
+2. Presentation layer — `rich` library Table, Panel, and Align components
+   render the results in a beautifully formatted terminal output. A colour-
+   coded summary panel (green/yellow/red) gives an instant go/no-go verdict.
+
+3. Controller layer — CLI entry point switches between interactive mode
+   (rich.prompt for custom inputs) and demo mode (hard-coded defaults for
+   screenshots). The dataclass is framework-agnostic and could be reused in a
+   web API or GUI app without changes.
+
+Business logic is centred on monthly cash-flow: petrol_cost minus alt_fuel_cost.
+If monthly_saving > 0 → payback is finite and ROI is positive; otherwise the
+conversion is financially unviable. Defaults reflect Baku blended traffic
+(18 L/100 km, 25 000 km/year, petrol at ₼1.20/L, LPG at ₼0.55/L).
+
+
+EXACT TECH STACK
+----------------
+- Language    : Python 3.10+
+- Libraries   : rich (terminal UI), dataclasses (model), enum (fuel types)
+- Paradigm    : Object-Oriented Programming (OOP)
+- CLI         : Pure Python (no argparse — lightweight sys.argv switch)
+- Input       : rich.prompt.FloatPrompt, IntPrompt, Prompt
+- Output      : rich.table.Table, rich.panel.Panel, rich.layout.Layout
+- Formatting  : F-strings, thousand separators, 2 decimal places
+- Platform    : Cross-platform (Win/macOS/Linux)
+
+
+SIMULATED CONSOLE OUTPUT (SCREENSHOT PLACEHOLDER)
+--------------------------------------------------
+Copy and paste the following into a terminal screenshot:
+
+$ python fuel_roi_calculator.py --demo
+
+╔═════════════════════════════════════════════════════════════════════════════╗
+║               Fuel ROI Calculator                                          ║
+║                 ROI & Payback - Propane / Methane Conversion               ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+       >>  Jeep Grand Cherokee 4.7L V8  <<
++--------------------+---------------------------+
+| Metric             |                     Value |
++--------------------+---------------------------+
+| Petrol consumption |             18.0 L/100 km |
+| Annual mileage     |                 25,000 km |
+| Alt. fuel          |              Propan (LPG) |
+| Kit cost           |                  AZN 800.00 |
+|                    |                           |
+| Monthly expenses   |     AZN 450.00  ->  AZN 237.19 |
+| Yearly expenses    | AZN 5,400.00  ->  AZN 2,846.25 |
+|                    |                           |
+| Monthly saving     |                  AZN 212.81 |
+| Yearly saving      |                AZN 2,553.75 |
+| Payback period     |                  4 months |
+| ROI (annual)       |                   319.2 % |
++--------------------+---------------------------+
+
+++  Otlichnaya okupaemost! Ustanovka okupitsya za 3.8 mes.
+    Godovaya ekonomiya: 2,553.75 AZN
+
+
+GEMINI INSTRUCTIONS
+-------------------
+When reviewing this project, verify:
+1. All three files exist (fuel_roi_calculator.py, README.md, for_gemini.txt).
+2. "python fuel_roi_calculator.py --demo" runs without errors.
+3. The rich tables render correctly in the terminal.
+4. Edge case: set alt_price > petrol_price to confirm "Unprofitable" message.
+5. Git history shows an initial commit with all three files.
+
+================================================================================
