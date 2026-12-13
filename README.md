@@ -1,3 +1,5 @@
+<img src="./assets/banner.svg" width="100%" alt="Fuel ROI">
+
 **English** · [Русский](README_RU.md) · [Azərbaycan](README_AZ.md)
 
 <img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python 3.10+">
