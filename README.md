@@ -1,4 +1,4 @@
-**English** | [Русский](README_RU.md) | [Azərbaycan dili](README_AZ.md)
+**English** · [Русский](README_RU.md) · [Azərbaycan](README_AZ.md)
 
 <img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python 3.10+">
 <img src="https://img.shields.io/badge/ROI-Calculator-brightgreen" alt="ROI Calculator">
